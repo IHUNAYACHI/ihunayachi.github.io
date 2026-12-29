@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber security portfolio</title>
+<meta name="claude:search" content="Animated portfolio template for a cyber security student. It has a live network background, a decrypting name, an animated defence core, and sections for about, skills, certifications, projects and contact.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07121f;--panel:#0d1e31;--line:#1f3a56;--text:#dceaf5;--mute:#8aa6bf;--hot:#ffb347;--ok:#4fe0c1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3,nav b{font-family:"Chakra Petch",sans-serif;line-height:1.15}
+a{color:var(--hot)}
+:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;gap:8px 22px;padding:16px 6vw;background:#07121fe6;border-bottom:1px solid var(--line)}
+nav b{margin-right:auto}
+nav a{color:var(--text);text-decoration:none}
+nav a:hover{color:var(--hot)}
+header{position:relative;min-height:88vh;display:flex;align-items:center;padding:60px 6vw;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro{position:relative;pointer-events:none;text-shadow:0 2px 18px var(--bg)}
+.intro a{pointer-events:auto}
+h1{font-size:clamp(2.8rem,9vw,7rem);overflow-wrap:anywhere}
+.intro p{font-size:1.25rem;max-width:34ch;margin:18px 0 30px;color:var(--mute)}
+.btn{display:inline-block;background:var(--hot);color:#1b1000;padding:12px 24px;font-weight:600;text-decoration:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+section{padding:80px 6vw;max-width:1100px;margin:auto}
+h2{font-size:2.2rem;margin-bottom:26px}
+section p{max-width:65ch}
+.skill{display:grid;grid-template-columns:minmax(110px,220px) 1fr;gap:18px;align-items:center;margin:14px 0}
+.bar{height:10px;background:var(--panel);border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.on .bar i{width:var(--w)}
+details{border-top:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font:700 1.35rem "Chakra Petch",sans-serif}
+summary:hover{color:var(--hot)}
+details p{margin-top:12px;color:var(--mute)}
+footer{padding:30px 6vw;border-top:1px solid var(--line);color:var(--mute)}
+#core{left:auto;width:48%;pointer-events:none}
+@media(max-width:800px){header{flex-direction:column;justify-content:center}#core{position:relative;width:100%;height:340px;flex:none;margin-top:24px}}
+[hidden]{display:none!important}
+main section{min-height:0}
+nav a[aria-current]{color:var(--hot);border-bottom:2px solid var(--hot)}
+#prog{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:linear-gradient(90deg,var(--ok),var(--hot));transform-origin:0 0;transform:scaleX(0);z-index:20}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(360px at var(--mx,-500px) var(--my,-500px),#4fe0c11c,transparent 70%)}
+.tape{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:14px 0;font:700 clamp(1.6rem,5vw,3rem) "Chakra Petch",sans-serif;color:transparent;-webkit-text-stroke:1px var(--mute)}
+.tape div{display:inline-block;animation:run 24s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tape div{animation:none}html{scroll-behavior:auto}}
+#term{background:#030a13;border:1px solid var(--line);border-top:28px solid var(--panel);padding:18px;font:15px/1.6 ui-monospace,monospace;box-shadow:0 0 60px #4fe0c122}
+#out{white-space:pre-wrap;max-height:240px;overflow:auto;color:var(--ok)}
+#term label{display:flex;gap:8px}
+#cmd{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;font-size:16px}
+details{border:1px solid var(--line);padding:22px;margin-bottom:16px;background:var(--panel);transition:transform .15s}
+#lab{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+#lab>div{border:1px solid var(--line);background:var(--panel);padding:20px;min-width:0}
+#lab input{width:100%;margin:12px 0;padding:10px;background:var(--bg);border:1px solid var(--line);color:var(--text);font:16px ui-monospace,monospace}
+#lab output{display:block;font-family:ui-monospace,monospace;color:var(--ok);overflow-wrap:anywhere}
+meter{width:100%;height:16px}
+#boot{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--bg);color:var(--ok);font:700 clamp(1.4rem,6vw,2.6rem) "Chakra Petch",sans-serif;animation:gone .4s 1.6s forwards;cursor:pointer}
+#boot span{overflow:hidden;white-space:nowrap;animation:type 1s steps(14) both}
+@keyframes type{from{width:0}to{width:14ch}}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#boot{display:none}}
+body{background-image:linear-gradient(#4fe0c10d 1px,transparent 1px),linear-gradient(90deg,#4fe0c10d 1px,transparent 1px);background-size:44px 44px}
+nav{backdrop-filter:blur(10px)}
+#lab>div,details,#term{position:relative;box-shadow:0 0 30px #4fe0c114}
+#lab>div::before,details::before{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(var(--ok) 0 0) 0 0/18px 2px,linear-gradient(var(--ok) 0 0) 0 0/2px 18px,linear-gradient(var(--ok) 0 0) 100% 100%/18px 2px,linear-gradient(var(--ok) 0 0) 100% 100%/2px 18px;background-repeat:no-repeat}
+h1{text-shadow:-2px 0 #ff5d6c99,2px 0 #4fe0c199}
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cards>div{padding:24px;border:1px solid var(--line);background:linear-gradient(160deg,#12304a,var(--panel));transition:transform .2s,border-color .2s}
+.cards>.live{cursor:pointer}
+.cards>.live:hover,.cards>.live:focus-visible{transform:translateY(-6px);border-color:var(--ok)}
+.file{position:relative;overflow:hidden;min-height:170px}
+.file::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(transparent,#4fe0c130);animation:scan 3.5s linear infinite;pointer-events:none}
+@keyframes scan{to{top:110%}}
+.cards>.hit{border-color:var(--hot);box-shadow:0 0 34px #ffb34766}
+@media(prefers-reduced-motion:reduce){.file::after{display:none}}
+#wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15}
+footer{padding-bottom:90px}
+#rot{color:var(--ok)}
+.svc{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 26px;max-width:620px}
+.svc li{border:1px solid var(--line);background:#0d1e31cc;padding:5px 12px;font-size:.9rem}
+.svc li.live{pointer-events:auto;cursor:pointer;border-color:var(--ok)}
+.intro{z-index:1}
+@media(min-width:801px){.intro{max-width:52%}h1{font-size:clamp(2.8rem,6vw,5rem)}}
+.quiz{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+fieldset{border:1px solid var(--line);margin-bottom:12px;padding:10px 14px;background:var(--panel)}
+fieldset label{margin-right:18px;cursor:pointer}
+#radar{width:100%;max-width:380px}
+#flag{padding:11px;background:var(--panel);border:1px solid var(--line);color:var(--text);font:16px ui-monospace,monospace;max-width:100%}
+button.btn{border:0;font:600 16px "IBM Plex Sans",sans-serif;cursor:pointer}
+#hunt.win{box-shadow:inset 0 0 80px #4fe0c166;animation:win 1s 3 alternate}
+@keyframes win{to{box-shadow:inset 0 0 20px #ffb34788}}
+@media(prefers-reduced-motion:reduce){#hunt.win{animation:none}}
+h1{font-size:clamp(3rem,7vw,6rem);text-transform:uppercase;text-shadow:none;background:linear-gradient(100deg,#4fe0c1,#5aa9ff,#ffb347,#4fe0c1);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #4fe0c166);animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+#set{margin:0;padding:0;border:0;background:none;box-shadow:none;position:relative;transform:none!important}#set::before{display:none}
+#set summary{font-size:1rem}
+#set div{position:absolute;right:0;top:32px;display:grid;gap:10px;padding:14px;background:var(--panel);border:1px solid var(--line);min-width:170px}
+#set button,#set select,#rec{font:inherit;padding:8px;background:var(--bg);color:var(--text);border:1px solid var(--line)}
+#rec{width:100%;max-width:600px}
+:root[data-light]{color-scheme:light;--bg:#f3f8fc;--panel:#fff;--line:#b9cde0;--text:#0c2236;--mute:#47627b;--hot:#a85500;--ok:#00755f}
+[data-light] nav{background:#f3f8fce6}[data-light] .btn{color:#fff}[data-light] #term{background:#fff}[data-light] .svc li{background:#fff}[data-light] .cards>div{background:var(--panel)}
+[data-light] canvas{filter:brightness(.55) saturate(1.6)}[data-light] h1{filter:none;background-image:linear-gradient(100deg,#00755f,#1557b0,#a85500,#00755f)}
+#radar text{fill:var(--text)}
+:root{--bg:#0a111c;--panel:#111b2a;--line:#233449;--text:#eef3f9;--mute:#9db0c5;--hot:#6cb0ff;--ok:#5fd3bc}
+body{background-image:none;letter-spacing:.005em}
+#boot,#glow,.tape,.file::after,details::before,#lab>div::before{display:none}
+h1,h2,h3,nav b,summary{font-family:"IBM Plex Sans",system-ui,sans-serif!important}
+h1{text-transform:none;letter-spacing:-.03em;animation:none;filter:none;background-image:linear-gradient(100deg,var(--text) 40%,var(--hot))}
+h2{letter-spacing:-.02em;padding-bottom:12px;border-bottom:1px solid var(--line)}
+nav{font-size:.95rem}
+.btn{clip-path:none;border-radius:6px;color:#06121f}
+.svc li,.cards>div,#term,#lab>div,fieldset,#set div,#set button,#set select,#rec,#flag,#cmd{border-radius:8px}
+#term,#lab>div{box-shadow:none}
+section{padding-block:96px}
+[data-light]{--hot:#0b5cbf}
+[data-light] h1{background-image:linear-gradient(100deg,var(--text) 40%,var(--hot))}
+#wire{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;color:var(--ok)}
+#msg{padding:11px;max-width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);font:16px ui-monospace,monospace}
+.btn:disabled{opacity:.45}
+.one{margin-bottom:0!important;color:var(--text)!important}
+#scan{font:16px/1.9 ui-monospace,monospace;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;min-height:11.5em;white-space:pre-wrap}
+#scan .o{color:#ff6b78}#scan .f{color:var(--ok)}
+:root{--edge:max(20px,calc(50% - 520px))}
+section{max-width:1080px;margin-inline:auto;padding:64px 20px}
+main section+section{border-top:1px solid var(--line)}
+nav{padding:12px var(--edge);gap:6px 18px;align-items:center;font-size:.9rem}
+header{padding:56px var(--edge);gap:32px;min-height:82vh}
+footer{text-align:center;padding:32px 20px 96px}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);text-wrap:balance;margin-bottom:24px}
+h3{margin-bottom:8px}
+p,li{text-wrap:pretty}
+section p{margin-bottom:14px}
+section ul,section ol{padding-left:22px;max-width:65ch}
+.intro p{max-width:40ch;margin:12px 0 18px}
+.intro .btn{margin:0 8px 10px 0}
+#scan,#wire,#term,.quiz{max-width:860px}
+.cards,#lab{align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.quiz{align-items:start}
+@media(min-width:801px){h1{font-size:clamp(2.6rem,5.4vw,4.4rem)}#core{right:var(--edge);width:40%}.intro{max-width:56%}}
+@media(max-width:800px){header{text-align:center;min-height:0}.svc,.intro p{justify-content:center;margin-inline:auto}#core{height:280px}section{padding:48px 20px}nav{justify-content:center}nav b{width:100%;margin:0;text-align:center}#set div{right:auto;left:50%;transform:translateX(-50%)}}
+</style>
+<style>
+:root,:root:not([data-light]){--bg:#020703;--panel:#061009;--line:#154a26;--text:#c9f7d5;--mute:#8fc79f;--hot:#35ff6f;--ok:#35ff6f}
+body,h1,h2,h3,nav b,summary,button,select,.btn{font-family:ui-monospace,Consolas,monospace!important}
+body{background-image:none}
+nav,:root:not([data-light]) nav{background:var(--bg)}
+h1,:root:not([data-light]) h1{background:none;color:var(--ok);text-shadow:0 0 18px #35ff6f88}
+h2::before{content:"> ";color:var(--ok)}
+.btn{background:transparent;color:var(--ok);border:1px solid var(--ok);border-radius:0}
+.btn:hover{background:var(--ok);color:var(--bg)}
+#wa{background:var(--bg)}
+.cards>div,#term,#lab>div,.svc li,fieldset,details,#scan,#wire{border-radius:0!important}
+:root:not([data-light]) .cards>div,:root:not([data-light]) .svc li,:root:not([data-light]) #term{background:var(--panel)}
+#net{display:none}
+:root:not([data-light]) #core{filter:sepia(1) hue-rotate(75deg) saturate(4)}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.2;pointer-events:none}
+[data-light] #rain{display:none}
+</style>
+</head>
+<body>
+<a id="wa" class="btn" href="https://wa.me/2349064702744" target="_blank" rel="noopener">WhatsApp me</a>
+<div id="prog"></div><div id="glow"></div>
+<div id="boot" onclick="this.remove()" aria-hidden="true"><span>ACCESS GRANTED</span></div>
+<nav><b>Princewill Manfred</b><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#projects">Projects</a><a href="#score">Score</a><a href="#hunt">Hunt</a><a href="#channel">Crypto</a><a href="#security-lab">Lab</a><a href="#contact">Contact</a><details id="set"><summary>⚙ Settings</summary><div><button id="mode" type="button">Light mode</button><select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="ar">العربية</option><option value="zh">中文</option><option value="hi">हिन्दी</option></select></div></details></nav>
+<header id="home">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="intro">
+<h1 id="name" aria-label="Princewill Manfred">Princewill Manfred</h1>
+<p class="one">Cyber security student building and testing secure networks.</p>
+<p><strong>Could someone break into your accounts?</strong><br>Let’s help you <span id="rot">with vulnerability assessment</span>.</p>
+<ul class="svc"><li data-service="vuln">Vulnerability assessment</li><li data-service="pentest">Penetration testing</li><li data-service="web">Web application security</li><li data-service="network">Network hardening</li><li data-service="cloud">Cloud security review</li><li data-service="incident">Incident response</li><li data-service="monitor">Security monitoring</li><li data-service="phish">Phishing awareness training</li><li data-service="redteam">Red team operations</li><li data-service="architecture">Security architecture</li><li data-service="forensics">Digital forensics</li><li data-service="hunting">Threat hunting</li><li data-service="compliance">Compliance and audit</li><li data-service="vciso">Virtual CISO</li></ul>
+<a class="btn" href="#labdemo">See the lab demo</a> <a class="btn" href="https://wa.me/2349064702744" target="_blank" rel="noopener">Chat with me on WhatsApp</a>
+</div>
+<canvas id="core" aria-hidden="true"></canvas>
+</header>
+<main>
+<section id="labdemo"><h2>Scan, fix, verify</h2><p>An example of the home lab exercise I’m working towards. These are illustrative results, not my own scan.</p>
+<pre id="scan" aria-label="Example: port 21 is open, a firewall rule is added, then port 21 shows as filtered"></pre></section>
+<div class="tape" aria-hidden="true"><div>NETWORK DEFENCE / THREAT DETECTION / LINUX / PYTHON / WEB SECURITY / NETWORK DEFENCE / THREAT DETECTION / LINUX / PYTHON / WEB SECURITY / </div></div>
+<section id="about"><h2>About me</h2><p>I’m a cyber security student at the National Open University of Nigeria. I’m building practical skills in protecting networks, systems and data, and working towards recognised industry certifications.</p></section>
+<section id="skills"><h2>Skills</h2><p>The areas I’m developing:</p>
+<ul><li>Networking: TCP/IP, DNS, firewalls and VPNs</li><li>Linux and Windows administration and hardening</li><li>Python and Bash scripting</li><li>Traffic and vulnerability analysis with Wireshark and Nmap</li><li>Web application security and the OWASP Top 10</li><li>Security monitoring, log analysis and incident response</li></ul>
+</section>
+<section id="certs"><h2>Certification roadmap</h2><p>Certifications I plan to earn:</p>
+<ul><li>ISC2 Certified in Cybersecurity (CC)</li><li>Google Cybersecurity Professional Certificate</li><li>CompTIA Network+</li><li>CompTIA Security+</li></ul>
+</section>
+<section id="projects"><h2>Projects</h2><div id="files" class="cards"></div></section>
+<section id="terminal"><h2>Ask my terminal</h2>
+<div id="term"><div id="out" role="log">Type help and press Enter.
+</div><label>$ <input id="cmd" aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div></section>
+<section id="score"><h2>Your 60-second security score</h2><div class="quiz"><div id="qs"></div>
+<div><svg id="radar" viewBox="-130 -115 260 230" role="img" aria-label="Radar chart of your answers"></svg><p id="res" role="status">Answer all five questions.</p><a id="send" class="btn" target="_blank" rel="noopener" hidden>Send my score on WhatsApp</a></div></div></section>
+<section id="hunt"><h2>Find the three flags</h2><p>1. My terminal has a command that help does not list. Try the word for something hidden.<br>2. Crack this Caesar cipher (shift 3): <code>IODJ{FDHVDU}</code><br>3. The bottom line of this page likes being tapped.</p>
+<p><input id="flag" aria-label="Enter a flag" placeholder="FLAG{...}" autocomplete="off" autocapitalize="off"> <button id="claim" class="btn">Submit flag</button></p><p id="found" role="status">0 of 3 flags found.</p></section>
+<section id="channel"><h2>Break my encrypted channel</h2><p>Alice and Bob agree on a secret key in public (ECDH), then lock a message with AES-256-GCM. Send one, then try tampering with it.</p>
+<p><input id="msg" aria-label="Message" value="Meet at noon" maxlength="80"> <button id="enc" class="btn" type="button">Send securely</button> <button id="tam" class="btn" type="button" disabled>Tamper with it</button></p>
+<pre id="wire" role="status">Nothing on the wire yet.</pre></section>
+<section id="security-lab"><h2>Security lab</h2><div id="lab">
+<div><h3>Password strength</h3><input id="pw" type="password" autocomplete="off" aria-label="Test password" placeholder="Use a made-up password"><meter id="pm" min="0" max="100" low="40" high="70" optimum="100" value="0"></meter><output id="pr">Rough estimate only.</output></div>
+<div><h3>SHA-256 hasher</h3><input id="hs" aria-label="Text to hash" placeholder="Type any text"><output id="hr">The fingerprint appears here.</output></div>
+<div><h3>Caesar cipher</h3><input id="cz" aria-label="Text to encrypt" placeholder="Type a secret message"><output id="cr">Each letter shifts by 3.</output></div>
+</div></section>
+<section id="recommend"><h2>Recommendations</h2><p>Have we worked or studied together? Write a few words and send them to me.</p><textarea id="rec" rows="4" aria-label="Your recommendation" placeholder="Your name and recommendation"></textarea><p><a id="recsend" class="btn" href="https://wa.me/2349064702744" target="_blank" rel="noopener">Send on WhatsApp</a></p></section>
+<section id="contact"><h2>Contact</h2><p>Message me about internships, projects or study groups.</p>
+<p><a class="btn" href="https://wa.me/2349064702744" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+<p>Email: <a href="mailto:princewillmanfred604@gmail.com">princewillmanfred604@gmail.com</a><br>Phone: <a href="tel:+2349064702744">09064702744</a>, <a href="tel:+2347075605187">07075605187</a></p></section>
+</main>
+<footer>Princewill Manfred, cyber security student</footer>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const h=document.getElementById('name'),text=h.textContent,set='01#$%&@ABCDEF';
+
+const cv=document.getElementById('net'),x=cv.getContext('2d');let W,H,N=[],m={x:-999,y:-999};
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+N=Array.from({length:Math.min(110,W*H/11000|0)},()=>({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*.7,vx:Math.random()-.5,vy:Math.random()-.5}))}
+function draw(t){x.clearRect(0,0,W,H);
+N.forEach((a,i)=>{if(!still){a.x=(a.x+a.vx*a.z*.6+W)%W;a.y=(a.y+a.vy*a.z*.6+H)%H}
+const near=Math.hypot(a.x-m.x,a.y-m.y)<150;
+for(let j=i+1;j<N.length;j++){const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.globalAlpha=(1-d/130)*a.z*.7;x.strokeStyle=near?'#ffb347':'#3c78a8';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+if((i*7+j)%23===0){const p=(t/1400+i*.13)%1;x.fillStyle='#4fe0c1';x.fillRect(a.x+(b.x-a.x)*p-2,a.y+(b.y-a.y)*p-2,4,4)}}}
+x.globalAlpha=a.z;x.fillStyle=near?'#ffb347':'#9fd0f5';x.shadowColor=x.fillStyle;x.shadowBlur=12;x.beginPath();x.arc(a.x,a.y,a.z*(near?4:2.6),0,7);x.fill();x.shadowBlur=0});
+x.globalAlpha=1;if(!still)requestAnimationFrame(draw)}
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}});
+cv.parentElement.addEventListener('pointerleave',()=>m={x:-999,y:-999});
+addEventListener('resize',()=>{size();if(still)draw(0)});size();draw(0);
+new IntersectionObserver(e=>e.forEach(v=>v.isIntersecting&&v.target.classList.add('on'))).observe(document.getElementById('skills'));
+{const c=document.getElementById('core'),g=c.getContext('2d');let w,h,R,hits=[];
+const fit=()=>{const d=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);R=Math.min(w,h)*.38};
+const T=Array.from({length:9},(_,i)=>({a:i*2.4,o:i/9}));
+function core(ms){const t=still?2:ms/1000;g.clearRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.textAlign='center';g.textBaseline='middle';g.font='600 12px monospace';
+[[1,.34,.25],[.8,.9,-.4],[.62,.5,.65]].forEach(([s,tilt,v],k)=>{g.save();g.rotate(k*1.05+t*.08);for(let i=0;i<48;i++){const a=i/48*6.283+t*v,z=Math.sin(a);g.globalAlpha=.25+.75*(z+1)/2;g.fillStyle=k===1?'#ffb347':'#4fe0c1';g.fillText((i*7+k+(t*3|0))%5<2?'1':'0',Math.cos(a)*R*s,z*R*s*tilt)}g.restore()});
+T.forEach(p=>{const q=(t*.22+p.o)%1,r=R*(1.55-q),x=Math.cos(p.a)*r,y=Math.sin(p.a)*r;if(q<.45){g.globalAlpha=1;g.strokeStyle='#ff5d6c';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x*1.12,y*1.12);g.stroke()}else if(q<.7){g.globalAlpha=(.7-q)*4;g.strokeStyle='#4fe0c1';g.lineWidth=3;g.beginPath();g.arc(0,0,R*1.1,p.a-.3,p.a+.3);g.stroke()}});
+const b=R*.36*(1+Math.sin(t*2)*.04);g.globalAlpha=1;g.shadowColor='#4fe0c1';g.shadowBlur=28;g.strokeStyle='#dceaf5';g.lineWidth=3;g.fillStyle='#0d1e31';
+g.beginPath();g.arc(0,-b*.2,b*.42,3.14,6.283);g.lineTo(b*.42,0);g.moveTo(-b*.42,-b*.2);g.lineTo(-b*.42,0);g.stroke();g.beginPath();g.rect(-b*.65,0,b*1.3,b*.9);g.fill();g.stroke();g.shadowBlur=0;g.fillStyle='#ffb347';g.beginPath();g.arc(0,b*.36,b*.13,0,7);g.fill();g.fillRect(-b*.05,b*.4,b*.1,b*.25);
+g.restore();if(!still)requestAnimationFrame(core)}
+addEventListener('resize',()=>{fit();if(still)core(0)});fit();core(0)}
+const seen=new IntersectionObserver(es=>es.forEach(v=>{if(v.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v.target.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('header,main section').forEach(p=>seen.observe(p));
+const out=document.getElementById('out'),cmd=document.getElementById('cmd');
+const replies={help:'Commands: whoami, skills, certs, projects, contact, clear',whoami:'Princewill Manfred, cyber security student, National Open University of Nigeria',skills:'Networking, Linux, Windows, Python, Bash, Wireshark, Nmap, web security',certs:'Planned: ISC2 CC, Google Cybersecurity, Network+, Security+',projects:'Opening projects...',contact:'Opening contact...'};
+cmd.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const c=cmd.value.trim().toLowerCase();cmd.value='';if(!c)return;
+if(c==='clear'){out.textContent='';return}
+out.textContent+='$ '+c+'\n'+(Object.hasOwn(replies,c)?replies[c]:'Command not found. Type help.')+'\n';out.scrollTop=out.scrollHeight;
+if(c==='projects'||c==='contact')document.getElementById(c).scrollIntoView()});
+addEventListener('scroll',()=>{document.getElementById('prog').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`},{passive:true});
+addEventListener('pointermove',e=>{const s=document.getElementById('glow').style;s.setProperty('--mx',e.clientX+'px');s.setProperty('--my',e.clientY+'px')});
+if(!still)document.querySelectorAll('main details').forEach(d=>{d.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=d.getBoundingClientRect();d.style.transform=`perspective(800px) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*5}deg)`});d.addEventListener('pointerleave',()=>d.style.transform='')});
+const $=i=>document.getElementById(i);
+$('pw').addEventListener('input',e=>{const p=e.target.value;const has=[/[a-z]/,/[A-Z]/,/\d/,/[^a-zA-Z\d]/].map(r=>r.test(p));
+let score=p?Math.min(50,p.length*3)+has[0]*10+has[1]*10+has[2]*10+has[3]*20:0;
+if(p.length<8)score=Math.min(score,39);if(/password|1234|qwerty/i.test(p)||new Set(p).size<4)score=Math.min(score,20);
+$('pm').value=score;const tips=['lowercase','capitals','numbers','symbols'].filter((t,i)=>!has[i]);
+$('pr').textContent=!p?'Rough estimate only.':(score<40?'Weak':score<70?'Fair':'Strong')+' ('+score+'/100)'+(p.length<12?'. Make it longer':'')+(tips.length?'. Add '+tips.join(', '):'')});
+let turn=0;$('hs').addEventListener('input',async e=>{const v=e.target.value,mine=++turn;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));if(mine===turn)$('hr').textContent=[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('')}catch{$('hr').textContent='Hashing is not available in this browser.'}});
+$('cz').addEventListener('input',e=>{$('cr').textContent=e.target.value.replace(/[a-z]/gi,c=>{const a=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-a+3)%26+a)})});
+if(!still){const io=new IntersectionObserver(es=>es.forEach(v=>{if(!v.isIntersecting)return;io.unobserve(v.target);const el=v.target,full=el.textContent;el.setAttribute('aria-label',full);let n=0;const t=setInterval(()=>{n+=.5;el.textContent=[...full].map((c,i)=>i<n||c===' '?c:'01#$%&'[Math.random()*6|0]).join('');if(n>=full.length)clearInterval(t)},35)}));}
+const words=[...document.querySelectorAll('.svc li')].map(l=>'with '+l.textContent.toLowerCase().replace('ciso','CISO'));let w=0;
+if(!still)setInterval(()=>{const el=$('rot'),next=words[++w%words.length];let n=0;const t=setInterval(()=>{el.textContent=next.slice(0,++n);if(n>=next.length)clearInterval(t)},45)},3200);
+// Add finished projects here. "service" must match a service tag:
+// vuln, pentest, web, network, cloud, incident, monitor, phish
+// Example: {service:'network', title:'Home lab firewall', summary:'What you built and learned.'}
+const projects=[];
+const files=$('files');
+function card(title,text){const d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p');d.className='file';h.textContent=title;p.textContent=text;d.append(h,p);files.append(d);return d}
+if(!projects.length)[1,2,3].forEach(i=>card('Project 0'+i,'Write-up in progress.'));
+projects.forEach(pr=>{const d=card(pr.title,pr.summary),s=document.querySelector('[data-service="'+pr.service+'"]');if(!s||s.onclick)return;
+const go=()=>{d.scrollIntoView({block:'center'});d.classList.add('hit');setTimeout(()=>d.classList.remove('hit'),2000)};
+s.className='live';s.tabIndex=0;s.setAttribute('role','button');s.onclick=go;s.onkeydown=e=>{if(e.key==='Enter')go()}});
+const Q=[['Passwords','Do you use a different password for each important account?'],['Two-factor','Is two-factor sign-in on for your email?'],['Updates','Do you install updates within a week?'],['Backups','Do you back up your important files?'],['Links','Do you check links before tapping them?']];
+const ans=Array(5).fill(null),pt=(i,r)=>[Math.sin(i*1.2566)*r,-Math.cos(i*1.2566)*r];
+function radar(){const poly=(r,a)=>'<polygon points="'+Q.map((_,i)=>pt(i,r(i)).join()).join(' ')+'" '+a+'/>';
+$('radar').innerHTML=[30,55,80].map(v=>poly(()=>v,'fill="none" stroke="#1f3a56"')).join('')+poly(i=>ans[i]?80:ans[i]===0?18:4,'fill="#4fe0c144" stroke="#4fe0c1" stroke-width="2"')+Q.map((q,i)=>{const[x,y]=pt(i,100);return '<text x="'+x+'" y="'+y+'" fill="#dceaf5" font-size="11" text-anchor="middle">'+q[0]+'</text>'}).join('')}
+Q.forEach((q,i)=>{const f=document.createElement('fieldset');f.innerHTML='<legend>'+q[1]+'</legend><label><input type="radio" name="q'+i+'" value="1"> Yes</label><label><input type="radio" name="q'+i+'" value="0"> No</label>';
+f.addEventListener('change',e=>{ans[i]=+e.target.value;radar();if(ans.includes(null))return;
+const n=ans.reduce((a,b)=>a+b)*20,weak=Q.filter((_,k)=>!ans[k]).map(q=>q[0]);
+$('res').textContent='Your score: '+n+'/100. '+(weak.length?'Work on: '+weak.join(', ')+'.':'Great habits. Keep them up.');
+$('send').hidden=false;$('send').href='https://wa.me/2349064702744?text='+encodeURIComponent('Hi Princewill, my security score is '+n+'/100'+(weak.length?' and I need help with: '+weak.join(', '):'')+'.')});$('qs').append(f)});radar();
+replies.secret='You found one: FLAG{CURIOUS}';
+let taps=0;document.querySelector('footer').addEventListener('click',e=>{if(++taps>=5)e.target.textContent='FLAG{PERSISTENT}'});
+const got=new Set(),claim=()=>{const v=$('flag').value.trim().toUpperCase();const ok=['FLAG{CURIOUS}','FLAG{CAESAR}','FLAG{PERSISTENT}'].includes(v);if(ok){got.add(v);$('flag').value=''}
+$('found').textContent=got.size===3?'Badge unlocked: you think like a defender.':(ok?'Correct. ':'Not a flag yet. ')+got.size+' of 3 flags found.';$('hunt').classList.toggle('win',got.size===3)};
+$('claim').onclick=claim;$('flag').onkeydown=e=>{if(e.key==='Enter')claim()};
+const L={"fr": "Accueil|À propos|Compétences|Certifications|Score|Chasse|Labo|Projets|Contact|À propos de moi|Compétences|Parcours de certification|Interrogez mon terminal|Votre score de sécurité en 60 secondes|Trouvez les trois drapeaux|Laboratoire de sécurité|Recommandations|Quelqu’un pourrait-il pirater vos comptes ?|Laissez-moi vous aider à|protéger vos mots de passe|sécuriser votre Wi-Fi|repérer les arnaques|Écrivez-moi sur WhatsApp|Je suis étudiant en cybersécurité à l’Université ouverte nationale du Nigeria.", "es": "Inicio|Sobre mí|Habilidades|Certificaciones|Puntuación|Desafío|Laboratorio|Proyectos|Contacto|Sobre mí|Habilidades|Ruta de certificación|Pregunta a mi terminal|Tu puntuación de seguridad en 60 segundos|Encuentra las tres banderas|Laboratorio de seguridad|Recomendaciones|¿Podría alguien entrar en tus cuentas?|Déjame ayudarte a|proteger tus contraseñas|asegurar tu Wi-Fi|detectar estafas|Escríbeme por WhatsApp|Soy estudiante de ciberseguridad en la Universidad Nacional Abierta de Nigeria.", "ar": "الرئيسية|نبذة|المهارات|الشهادات|التقييم|التحدي|المختبر|المشاريع|اتصل بي|نبذة عني|المهارات|خطة الشهادات|اسأل الطرفية|تقييم أمانك في 60 ثانية|اعثر على الأعلام الثلاثة|مختبر الأمن|التوصيات|هل يمكن لأحد اختراق حساباتك؟|دعني أساعدك على|حماية كلمات المرور|تأمين شبكة الواي فاي|كشف الاحتيال|راسلني على واتساب|أنا طالب أمن سيبراني في الجامعة الوطنية المفتوحة في نيجيريا.", "zh": "首页|关于|技能|认证|评分|夺旗|实验室|项目|联系|关于我|技能|认证路线|问问我的终端|60秒安全评分|找出三面旗帜|安全实验室|推荐语|有人能入侵你的账户吗？|让我帮你|保护密码|保护 Wi-Fi|识别网络诈骗|通过 WhatsApp 联系我|我是尼日利亚国家开放大学网络安全专业的学生。", "hi": "होम|परिचय|कौशल|प्रमाणपत्र|स्कोर|खोज|लैब|प्रोजेक्ट|संपर्क|मेरे बारे में|कौशल|प्रमाणन योजना|मेरे टर्मिनल से पूछें|60 सेकंड में सुरक्षा स्कोर|तीन फ़्लैग खोजें|सुरक्षा लैब|अनुशंसाएँ|क्या कोई आपके खातों में घुस सकता है?|मैं आपकी मदद करूँगा|पासवर्ड सुरक्षित करने में|वाई-फ़ाई सुरक्षित करने में|ऑनलाइन धोखे पहचानने में|WhatsApp पर बात करें|मैं नाइजीरिया की नेशनल ओपन यूनिवर्सिटी में साइबर सुरक्षा का छात्र हूँ।"};
+const q=x=>document.querySelector(x),nl=h=>q('nav a[href="#'+h+'"]'),h2=i=>q('#'+i+' h2');
+const nodes=[...['home','about','skills','certs','score','hunt','security-lab','projects','contact'].map(nl),...['about','skills','certs','terminal','score','hunt','security-lab','recommend'].map(h2),q('.intro strong'),$('rot').previousSibling,null,null,null,q('.intro .btn'),q('#about p')];
+const en=nodes.map(n=>n&&n.textContent),enWords=[...words];
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},load=k=>{try{return localStorage.getItem(k)}catch{return null}};
+function setLang(c){const t=L[c]?L[c].split('|'):null;
+nodes.forEach((n,i)=>{if(n){n.textContent=t?t[i]+(i===18?' ':''):en[i];n.parentElement.removeAttribute('aria-label')}});
+[['projects',7],['contact',8]].forEach(([id,i])=>{h2(id).textContent=t?t[i]:(i===7?'Projects':'Contact')});
+words.splice(0,words.length,...(t?t.slice(19,22):enWords));$('rot').textContent=words[0];
+const dir=c==='ar'?'rtl':'ltr';[q('main'),q('.intro p')].forEach(e=>e.dir=dir);document.documentElement.lang=c;$('lang').value=c;save('lang',c)}
+function setMode(light){document.documentElement.toggleAttribute('data-light',light);$('mode').textContent=light?'Dark mode':'Light mode';save('light',light?'1':'0')}
+$('mode').onclick=()=>setMode(!document.documentElement.hasAttribute('data-light'));
+$('lang').onchange=e=>setLang(e.target.value);
+setMode(load('light')==='1');if(L[load('lang')])setLang(load('lang'));
+$('rec').oninput=e=>{$('recsend').href='https://wa.me/2349064702744?text='+encodeURIComponent('My recommendation for Princewill: '+e.target.value)};
+const hex=b=>[...new Uint8Array(b)].slice(0,24).map(n=>n.toString(16).padStart(2,'0')).join('')+'…';
+let packet;
+$('enc').onclick=async()=>{try{const c=crypto.subtle,ec={name:'ECDH',namedCurve:'P-256'};
+const[a,b]=await Promise.all([c.generateKey(ec,false,['deriveKey']),c.generateKey(ec,false,['deriveKey'])]);
+const key=(mine,theirs)=>c.deriveKey({name:'ECDH',public:theirs},mine,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const iv=crypto.getRandomValues(new Uint8Array(12)),ka=await key(a.privateKey,b.publicKey),kb=await key(b.privateKey,a.publicKey);
+const data=new Uint8Array(await c.encrypt({name:'AES-GCM',iv},ka,new TextEncoder().encode($('msg').value)));
+packet={iv,kb,data};const plain=await c.decrypt({name:'AES-GCM',iv},kb,data);
+$('wire').textContent='Alice public key: '+hex(await c.exportKey('raw',a.publicKey))+'\nBob public key:   '+hex(await c.exportKey('raw',b.publicKey))+'\nEavesdropper sees: '+hex(data)+'\nBob reads: '+new TextDecoder().decode(plain);$('tam').disabled=false}catch{$('wire').textContent='This browser cannot run the demo.'}};
+$('tam').onclick=async()=>{const bad=packet.data.slice();bad[0]^=1;let r;try{await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.iv},packet.kb,bad);r='Accepted.'}catch{r='REJECTED: one bit changed, so the integrity check failed.'}
+$('wire').textContent+='\nAttacker flips one bit... '+r};
+function scramble(el){let full=el.textContent;if(el.timer){clearInterval(el.timer);if(full===el.last)full=el.full}
+el.full=full;el.setAttribute('aria-label',full);el.last=full;let n=0;
+el.timer=setInterval(()=>{if(el.textContent!==el.last){clearInterval(el.timer);el.timer=0;el.removeAttribute('aria-label');return}
+n+=.5;el.last=el.textContent=[...full].map((c,i)=>i<n||c===' '?c:set[Math.random()*set.length|0]).join('');
+if(n>=full.length){clearInterval(el.timer);el.timer=0}},35)}
+if(!still){const again=new IntersectionObserver(es=>es.forEach(v=>{if(v.isIntersecting)scramble(v.target)}));
+document.querySelectorAll('h1,main h2').forEach(el=>again.observe(el))}
+const steps=['$ nmap -sV target','21/tcp  <span class="o">open</span>      ftp','22/tcp  open      ssh','80/tcp  open      http','$ block port 21, then scan again','21/tcp  <span class="f">filtered</span>  ftp'];
+let k=still?steps.length:1;const paint=()=>$('scan').innerHTML=steps.slice(0,k).join('\n');paint();
+let labSeen=false;new IntersectionObserver(es=>labSeen=es[0].isIntersecting).observe($('scan'));
+if(!still)setInterval(()=>{if(!labSeen)return;k=k>=steps.length+3?1:k+1;paint()},900);
+</script>
+<canvas id="rain" aria-hidden="true"></canvas>
+<script>
+{const cv=document.getElementById('rain'),g=cv.getContext('2d');let d=[];
+const fit=()=>{cv.width=innerWidth;cv.height=innerHeight;d=Array.from({length:Math.ceil(innerWidth/16)},()=>Math.random()*innerHeight/16)};
+addEventListener('resize',fit);fit();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{g.fillStyle='rgba(2,7,3,.12)';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#35ff6f';g.font='14px monospace';
+d.forEach((y,i)=>{g.fillText('01#$%&<>'[Math.random()*8|0],i*16,y*16);d[i]=y*16>cv.height&&Math.random()>.97?0:y+1})},60)}
+</script>
+</body>
+</html>
